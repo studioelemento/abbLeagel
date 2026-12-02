@@ -1,12 +1,38 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './Header.css';
 
-const Header = ({ activePage = 'home' }) => {
+const Header = ({ activePage = 'home', onNavigate }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobilePracticeOpen, setMobilePracticeOpen] = useState(false);
   const dropdownRef = useRef(null);
+
+  const handleLogoClick = (e) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate('home');
+    }
+  };
+
+  const handleNavClick = (page, e) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(page);
+    }
+  };
+
+  const handleSectionClick = (anchor, e) => {
+    if (activePage !== 'home' && onNavigate) {
+      if (e) e.preventDefault();
+      onNavigate('home');
+      setTimeout(() => {
+        const el = document.querySelector(anchor);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+    }
+    closeMobileMenu();
+  };
 
   // Practice areas matching exact reference
   const practiceAreas = [
@@ -72,7 +98,12 @@ const Header = ({ activePage = 'home' }) => {
       <header className={`site-header ${isScrolled ? 'theme-light' : 'theme-dark'}`}>
         <div className="header-container">
           {/* Brand Logo */}
-          <a href="#" className="brand-link" aria-label="ABV Legal Associates Home">
+          <a
+            href="#home"
+            className="brand-link"
+            aria-label="ABV Legal Associates Home"
+            onClick={handleLogoClick}
+          >
             <div className="logo-box">
               <span className="logo-box-letters">ABV</span>
             </div>
@@ -88,6 +119,7 @@ const Header = ({ activePage = 'home' }) => {
               <a
                 href="#home"
                 className={`nav-link ${activePage === 'home' ? 'active' : ''}`}
+                onClick={(e) => handleNavClick('home', e)}
               >
                 Home
               </a>
@@ -97,6 +129,7 @@ const Header = ({ activePage = 'home' }) => {
               <a
                 href="#about"
                 className={`nav-link ${activePage === 'about' ? 'active' : ''}`}
+                onClick={(e) => handleNavClick('about', e)}
               >
                 About
               </a>
@@ -138,7 +171,10 @@ const Header = ({ activePage = 'home' }) => {
                       href={area.href}
                       className="dropdown-item"
                       role="menuitem"
-                      onClick={() => setDropdownOpen(false)}
+                      onClick={(e) => {
+                        setDropdownOpen(false);
+                        handleSectionClick(area.href, e);
+                      }}
                     >
                       {area.title}
                     </a>
@@ -149,17 +185,9 @@ const Header = ({ activePage = 'home' }) => {
 
             <div className="nav-item-wrapper">
               <a
-                href="#resources"
-                className={`nav-link ${activePage === 'resources' ? 'active' : ''}`}
-              >
-                Legal Resources
-              </a>
-            </div>
-
-            <div className="nav-item-wrapper">
-              <a
                 href="#contact"
                 className={`nav-link ${activePage === 'contact' ? 'active' : ''}`}
+                onClick={(e) => handleNavClick('contact', e)}
               >
                 Contact
               </a>
@@ -175,7 +203,11 @@ const Header = ({ activePage = 'home' }) => {
               <span>+91 98765 43210</span>
             </a>
 
-            <a href="#enquire" className="btn-enquire">
+            <a
+              href="#contact"
+              className="btn-enquire"
+              onClick={(e) => handleNavClick('contact', e)}
+            >
               <span>Enquire Now</span>
               <span className="arrow-icon">→</span>
             </a>
@@ -207,7 +239,14 @@ const Header = ({ activePage = 'home' }) => {
       <aside className={`mobile-drawer ${mobileMenuOpen ? 'open' : ''}`} aria-label="Mobile Navigation">
         {/* Drawer Header */}
         <div className="drawer-header">
-          <a href="#" className="brand-link" onClick={closeMobileMenu}>
+          <a
+            href="#home"
+            className="brand-link"
+            onClick={(e) => {
+              handleLogoClick(e);
+              closeMobileMenu();
+            }}
+          >
             <div className="logo-box">
               <span className="logo-box-letters">ABV</span>
             </div>
@@ -238,7 +277,10 @@ const Header = ({ activePage = 'home' }) => {
             <a
               href="#home"
               className={`mobile-nav-link ${activePage === 'home' ? 'active' : ''}`}
-              onClick={closeMobileMenu}
+              onClick={(e) => {
+                handleNavClick('home', e);
+                closeMobileMenu();
+              }}
             >
               Home
             </a>
@@ -248,7 +290,10 @@ const Header = ({ activePage = 'home' }) => {
             <a
               href="#about"
               className={`mobile-nav-link ${activePage === 'about' ? 'active' : ''}`}
-              onClick={closeMobileMenu}
+              onClick={(e) => {
+                handleNavClick('about', e);
+                closeMobileMenu();
+              }}
             >
               About
             </a>
@@ -281,7 +326,7 @@ const Header = ({ activePage = 'home' }) => {
                   key={idx}
                   href={area.href}
                   className="mobile-sub-item"
-                  onClick={closeMobileMenu}
+                  onClick={(e) => handleSectionClick(area.href, e)}
                 >
                   {area.title}
                 </a>
@@ -293,7 +338,7 @@ const Header = ({ activePage = 'home' }) => {
             <a
               href="#resources"
               className={`mobile-nav-link ${activePage === 'resources' ? 'active' : ''}`}
-              onClick={closeMobileMenu}
+              onClick={(e) => handleSectionClick('#resources', e)}
             >
               Legal Resources
             </a>
@@ -303,7 +348,10 @@ const Header = ({ activePage = 'home' }) => {
             <a
               href="#contact"
               className={`mobile-nav-link ${activePage === 'contact' ? 'active' : ''}`}
-              onClick={closeMobileMenu}
+              onClick={(e) => {
+                handleNavClick('contact', e);
+                closeMobileMenu();
+              }}
             >
               Contact
             </a>
@@ -319,7 +367,14 @@ const Header = ({ activePage = 'home' }) => {
             <span>+91 98765 43210</span>
           </a>
 
-          <a href="#enquire" className="btn-enquire-mobile" onClick={closeMobileMenu}>
+          <a
+            href="#contact"
+            className="btn-enquire-mobile"
+            onClick={(e) => {
+              handleNavClick('contact', e);
+              closeMobileMenu();
+            }}
+          >
             <span>Enquire Now</span>
             <span>→</span>
           </a>

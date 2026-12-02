@@ -1,301 +1,280 @@
 import React from 'react';
-import courtImg from '../../../assets/vanchiyoor-court.jpg';
+import courthouseImg from '../../../assets/vanchiyoor-court.jpg';
 
-const Hero = () => {
+/**
+ * Scales of Justice Icon
+ */
+const ScalesIcon = () => (
+  <svg
+    className="w-[26px] h-[26px] text-[#B8935B] shrink-0"
+    viewBox="0 0 28 28"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <line x1="14" y1="4" x2="14" y2="24" />
+    <line x1="8" y1="24" x2="20" y2="24" />
+    <circle cx="14" cy="4" r="1.4" fill="currentColor" />
+    <line x1="4" y1="8" x2="24" y2="8" />
+    {/* Left Pan */}
+    <line x1="4" y1="8" x2="1.5" y2="15" />
+    <line x1="4" y1="8" x2="6.5" y2="15" />
+    <path d="M1 15c0 2.2 2.7 4 6 4s6-1.8 6-4" />
+    {/* Right Pan */}
+    <line x1="24" y1="8" x2="21.5" y2="15" />
+    <line x1="24" y1="8" x2="26.5" y2="15" />
+    <path d="M15 15c0 2.2 2.7 4 6 4s6-1.8 6-4" />
+  </svg>
+);
+
+/**
+ * Legal Consultation & Representation Document Icon
+ */
+const DocumentIcon = () => (
+  <svg
+    className="w-[25px] h-[25px] text-[#B8935B] shrink-0"
+    viewBox="0 0 28 28"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M17 3H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9l-6-6z" />
+    <polyline points="17 3 17 9 23 9" />
+    <line x1="9" y1="14" x2="19" y2="14" />
+    <line x1="9" y1="18.5" x2="16.5" y2="18.5" />
+  </svg>
+);
+
+/**
+ * Individuals, Families & Businesses Group Icon
+ */
+const ClientsIcon = () => (
+  <svg
+    className="w-[26px] h-[26px] text-[#B8935B] shrink-0"
+    viewBox="0 0 28 28"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <circle cx="14" cy="8.5" r="3.2" />
+    <path d="M8.5 22v-1.8a5.5 5.5 0 0 1 11 0V22" />
+    <circle cx="6" cy="11.5" r="2.3" />
+    <path d="M2.5 22v-1.2a3.8 3.8 0 0 1 4.2-3.6" />
+    <circle cx="22" cy="11.5" r="2.3" />
+    <path d="M21.3 17.2a3.8 3.8 0 0 1 4.2 3.6V22" />
+  </svg>
+);
+
+const TRUST_HIGHLIGHTS = [
+  {
+    icon: <ScalesIcon />,
+    line1: 'All major courts in',
+    line2: 'Thiruvananthapuram district',
+  },
+  {
+    icon: <DocumentIcon />,
+    line1: 'Legal consultation',
+    line2: 'and representation',
+  },
+  {
+    icon: <ClientsIcon />,
+    line1: 'Individuals, families',
+    line2: 'and businesses',
+  },
+];
+
+const SERVICE_PILLARS = [
+  'ADVICE',
+  'REPRESENTATION',
+  'DISPUTE RESOLUTION',
+  'LEGAL DRAFTING',
+];
+
+const Hero = ({ onNavigate }) => {
+  const handleEnquireClick = (e) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate('contact');
+    }
+  };
+
+  const handlePracticeClick = (e) => {
+    const target = document.getElementById('practice-areas');
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
-    <section className="relative w-full bg-[#F7F3EB] text-[#14243A] overflow-hidden">
-      {/* ========================================================
-          DESKTOP VIEW (lg and above)
-      ======================================================== */}
-      <div className="hidden lg:block relative min-h-[740px] xl:min-h-[780px] w-full">
-        {/* Background Courthouse Architectural Image (Right Side) */}
-        <div className="absolute right-0 top-0 bottom-0 w-[58%] xl:w-[55%] h-full pointer-events-none select-none z-0">
-          <img
-            src={courtImg}
-            alt="District Court Vanchiyoor Thiruvananthapuram"
-            className="w-full h-full object-cover object-left-top"
-          />
-          {/* Smooth Warm Ivory Gradient Fade to merge with left panel */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#F7F3EB] via-[#F7F3EB]/80 to-transparent w-[50%] h-full" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#F7F3EB]/40 via-transparent to-[#F7F3EB]/30 h-full w-full" />
+    <section
+      className="relative w-full bg-[#F7F3EB] text-[#14243A] overflow-hidden"
+      id="hero"
+      aria-label="Hero Section"
+    >
+      {/* ============================================================== */}
+      {/* MOBILE TOP COURTHOUSE BANNER (< lg)                            */}
+      {/* ============================================================== */}
+      <div className="block lg:hidden w-full relative h-[215px] sm:h-[270px] overflow-hidden bg-[#14243A]">
+        <img
+          src={courthouseImg}
+          alt="District Court Vanchiyoor Courthouse"
+          className="w-full h-full object-cover object-[44%_22%] scale-[1.16] origin-[46%_26%] brightness-[0.9] contrast-[1.08]"
+        />
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(14,26,42,0.38) 0%, rgba(14,26,42,0.08) 45%, rgba(14,26,42,0.42) 100%)',
+          }}
+        />
+      </div>
 
-          {/* Right Column Overlay: Legal Competencies Vertical Accent */}
-          <div className="absolute right-10 xl:right-16 top-1/2 -translate-y-1/2 flex flex-col items-center gap-5 z-10 text-center select-none">
-            <div className="w-[1px] h-14 bg-[#B69A62]/60" />
-            <span className="text-[10px] tracking-[0.25em] text-[#F7F3EB] font-sans font-medium uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]">
-              Advice
-            </span>
-            <div className="w-5 h-[1px] bg-[#B69A62]/70" />
-            <span className="text-[10px] tracking-[0.25em] text-[#F7F3EB] font-sans font-medium uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]">
-              Representation
-            </span>
-            <div className="w-5 h-[1px] bg-[#B69A62]/70" />
-            <span className="text-[10px] tracking-[0.25em] text-[#F7F3EB] font-sans font-medium uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]">
-              Dispute Resolution
-            </span>
-            <div className="w-5 h-[1px] bg-[#B69A62]/70" />
-            <span className="text-[10px] tracking-[0.25em] text-[#F7F3EB] font-sans font-medium uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]">
-              Legal Drafting
-            </span>
-            <div className="w-[1px] h-14 bg-[#B69A62]/60" />
-          </div>
-        </div>
+      {/* ============================================================== */}
+      {/* DESKTOP RIGHT-SIDE COURTHOUSE PHOTO & SEAMLESS IVORY/NAVY FADE */}
+      {/* ============================================================== */}
+      <div className="hidden lg:block absolute right-0 top-0 bottom-0 w-[68%] xl:w-[66%] pointer-events-none overflow-hidden">
+        <img
+          src={courthouseImg}
+          alt="District Court Vanchiyoor Columns and Architecture"
+          className="w-full h-full object-cover object-[45%_20%] brightness-[0.94] contrast-[1.07] saturate-[0.9]"
+        />
 
-        {/* Desktop Left Foreground Content */}
-        <div className="relative z-10 max-w-[1360px] mx-auto px-8 xl:px-12 h-full min-h-[740px] xl:min-h-[780px] flex flex-col justify-center">
-          <div className="max-w-xl xl:max-w-2xl py-16">
-            {/* Kicker / Location Badge */}
-            <div className="flex items-center gap-3.5 mb-7">
-              <span className="w-10 h-[1.5px] bg-[#B69A62] inline-block shrink-0" />
-              <div className="flex flex-col">
-                <span className="font-sans text-[11px] font-semibold tracking-[0.22em] text-[#786b59] uppercase leading-none">
-                  District Court · Vanchiyoor
+        {/* Seamless left warm-ivory dissolve into hero background */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(90deg, #F7F3EB 0%, #F7F3EB 7%, rgba(247,243,235,0.88) 15%, rgba(247,243,235,0.42) 23%, rgba(247,243,235,0.08) 30%, rgba(247,243,235,0) 36%)',
+          }}
+        />
+
+        {/* Right & top midnight-navy architectural vignette for service rail */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(270deg, rgba(10,22,38,0.92) 0%, rgba(10,22,38,0.78) 18%, rgba(14,28,48,0.34) 40%, rgba(14,28,48,0) 64%)',
+          }}
+        />
+
+        {/* Subtle bottom & top depth framing */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(16,32,54,0.22) 0%, rgba(16,32,54,0) 28%, rgba(10,22,38,0.28) 100%)',
+          }}
+        />
+      </div>
+
+      {/* ============================================================== */}
+      {/* MAIN HERO CONTENT CONTAINER                                    */}
+      {/* ============================================================== */}
+      <div className="relative z-10 max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-14 xl:px-20 pt-8 sm:pt-11 lg:pt-16 xl:pt-20 pb-12 sm:pb-16 lg:pb-16 xl:pb-20">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10">
+          {/* Left Content Column */}
+          <div className="w-full lg:max-w-[740px] xl:max-w-[780px]">
+            {/* Eyebrow: Horizontal Gold Line + Court & Location */}
+            <div className="flex items-center gap-3.5 sm:gap-4 mb-6 sm:mb-7 lg:mb-8">
+              <span
+                className="w-8 sm:w-9 h-[1.5px] bg-[#B8935B] shrink-0"
+                aria-hidden="true"
+              />
+              <div className="flex flex-col text-[10.5px] sm:text-[11px] lg:text-[11.5px] font-sans font-medium uppercase tracking-[0.2em] text-[#7A6443] leading-[1.45]">
+                <span>
+                  District Court <span className="mx-1 opacity-75">·</span> Vanchiyoor
                 </span>
-                <span className="font-sans text-[10px] font-medium tracking-[0.24em] text-[#786b59]/80 uppercase leading-none mt-1">
-                  Thiruvananthapuram, Kerala
-                </span>
+                <span>Thiruvananthapuram, Kerala</span>
               </div>
             </div>
 
-            {/* Main Editorial Headline */}
-            <h1 className="font-serif text-[68px] xl:text-[76px] leading-[1.04] tracking-[-0.015em] font-medium mb-6">
+            {/* Main Headline */}
+            <h1 className="font-serif text-[37px] min-[390px]:text-[40px] sm:text-[48px] md:text-[54px] lg:text-[58px] xl:text-[64px] font-semibold leading-[1.06] tracking-[-0.015em] mb-5 sm:mb-6">
               <span className="block text-[#14243A]">Your Legal</span>
               <span className="block text-[#14243A]">Matters.</span>
-              <span className="block text-[#B69A62]">In Trusted Hands.</span>
+              <span className="block text-[#B8935B] whitespace-nowrap">
+                In Trusted Hands.
+              </span>
             </h1>
 
-            {/* Description Subtitle */}
-            <p className="font-sans text-[16px] xl:text-[17px] text-[#475569] leading-relaxed max-w-lg mb-9">
-              Legal guidance and representation for individuals, families and businesses in
-              Thiruvananthapuram and across Kerala.
+            {/* Supporting Paragraph */}
+            <p className="font-sans text-[14.5px] sm:text-[15px] lg:text-[15.5px] text-[#354050] leading-[1.6] max-w-[430px] mb-7 sm:mb-8">
+              Legal guidance and representation for individuals, families and
+              businesses in Thiruvananthapuram and across Kerala.
             </p>
 
-            {/* Action Buttons */}
-            <div className="flex items-center gap-4 mb-14">
+            {/* Call-to-Action Buttons */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-3.5 mb-11 sm:mb-14 lg:mb-16">
               <a
-                href="#enquire"
-                className="font-sans font-semibold text-sm px-8 py-3.5 bg-[#B69A62] hover:bg-[#c6ab73] text-[#14243A] rounded-[2px] inline-flex items-center gap-2 transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5"
+                href="#contact"
+                onClick={handleEnquireClick}
+                className="inline-flex items-center justify-center gap-2 bg-[#C0975A] hover:bg-[#AD8448] text-[#14243A] font-sans font-medium text-[13.5px] sm:text-[14px] h-[46px] sm:h-[48px] sm:min-w-[186px] px-7 rounded-[3px] transition-all duration-200 shadow-xs hover:shadow group"
               >
                 <span>Enquire Now</span>
-                <span className="text-base leading-none">→</span>
+                <span className="transition-transform duration-200 group-hover:translate-x-1">
+                  →
+                </span>
               </a>
 
               <a
                 href="#practice-areas"
-                className="font-sans font-medium text-sm px-7 py-3.5 border border-[#B69A62] hover:border-[#14243A] bg-transparent hover:bg-white/70 text-[#14243A] rounded-[2px] inline-flex items-center transition-all duration-200"
+                onClick={handlePracticeClick}
+                className="inline-flex items-center justify-center bg-[#FCFBF8]/90 hover:bg-[#F1EAE0] border border-[#B8935B] hover:border-[#9E7D43] text-[#14243A] font-sans font-medium text-[13.5px] sm:text-[14px] h-[46px] sm:h-[48px] sm:min-w-[186px] px-6 rounded-[3px] transition-all duration-200"
               >
                 View Practice Areas
               </a>
             </div>
 
-            {/* 3 Pillar Feature Highlights */}
-            <div className="grid grid-cols-3 gap-6 pt-7 border-t border-[#B69A62]/20">
-              {/* Highlight 1: Courts */}
-              <div className="flex items-start gap-3 border-l border-[#B69A62]/60 pl-3">
-                <svg
-                  className="w-5 h-5 text-[#B69A62] shrink-0 mt-0.5"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+            {/* Bottom Trust Highlights */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-5 lg:gap-7 xl:gap-9 max-w-[740px]">
+              {TRUST_HIGHLIGHTS.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="flex items-center gap-4 sm:gap-3 sm:border-l-[1.5px] sm:border-[#B8935B]/80 sm:pl-3.5 lg:pl-4 py-0.5"
                 >
-                  <path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z" />
-                  <path d="M2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z" />
-                  <path d="M7 21h10" />
-                  <path d="M12 3v18" />
-                  <path d="M3 7h18" />
-                </svg>
-                <span className="font-sans text-[12.5px] font-medium text-[#14243A] leading-tight">
-                  All major courts in <br />
-                  Thiruvananthapuram district
-                </span>
-              </div>
-
-              {/* Highlight 2: Consultation */}
-              <div className="flex items-start gap-3 border-l border-[#B69A62]/40 pl-3">
-                <svg
-                  className="w-5 h-5 text-[#B69A62] shrink-0 mt-0.5"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                  <polyline points="14 2 14 8 20 8" />
-                  <line x1="16" y1="13" x2="8" y2="13" />
-                  <line x1="16" y1="17" x2="8" y2="17" />
-                  <line x1="10" y1="9" x2="8" y2="9" />
-                </svg>
-                <span className="font-sans text-[12.5px] font-medium text-[#14243A] leading-tight">
-                  Legal consultation <br />
-                  and representation
-                </span>
-              </div>
-
-              {/* Highlight 3: Clients */}
-              <div className="flex items-start gap-3 border-l border-[#B69A62]/40 pl-3">
-                <svg
-                  className="w-5 h-5 text-[#B69A62] shrink-0 mt-0.5"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                </svg>
-                <span className="font-sans text-[12.5px] font-medium text-[#14243A] leading-tight">
-                  Individuals, families <br />
-                  and businesses
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* ========================================================
-          MOBILE VIEW (screen < lg)
-      ======================================================== */}
-      <div className="block lg:hidden w-full">
-        {/* Top Courthouse Architecture Photo Card */}
-        <div className="w-full relative aspect-[16/11] sm:aspect-[16/9] overflow-hidden bg-[#14243A]">
-          <img
-            src={courtImg}
-            alt="District Court Vanchiyoor"
-            className="w-full h-full object-cover object-center"
-          />
-          {/* Subtle bottom shadow gradient */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
-        </div>
-
-        {/* Content Container */}
-        <div className="px-5 sm:px-8 py-8 sm:py-10 bg-[#F7F3EB] flex flex-col">
-          {/* Location Kicker */}
-          <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-[1.5px] bg-[#B69A62] inline-block shrink-0" />
-            <div className="flex flex-col">
-              <span className="font-sans text-[11px] font-semibold tracking-[0.2em] text-[#786b59] uppercase leading-none">
-                District Court · Vanchiyoor
-              </span>
-              <span className="font-sans text-[9.5px] font-medium tracking-[0.22em] text-[#786b59]/80 uppercase leading-none mt-1">
-                Thiruvananthapuram, Kerala
-              </span>
+                  {item.icon}
+                  <p className="font-sans text-[13px] sm:text-[12px] lg:text-[12.5px] text-[#1F2D3D] leading-[1.38] font-normal">
+                    <span className="block">{item.line1}</span>
+                    <span className="block text-[#3B4859]">{item.line2}</span>
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* Headline */}
-          <h1 className="font-serif text-[42px] sm:text-[50px] leading-[1.08] tracking-[-0.01em] font-medium mb-4">
-            <span className="block text-[#14243A]">Your Legal</span>
-            <span className="block text-[#14243A]">Matters.</span>
-            <span className="block text-[#B69A62]">In Trusted Hands.</span>
-          </h1>
-
-          {/* Subtitle */}
-          <p className="font-sans text-sm sm:text-base text-[#475569] leading-relaxed mb-6">
-            Legal guidance and representation for individuals, families and businesses in
-            Thiruvananthapuram and across Kerala.
-          </p>
-
-          {/* Buttons (Stacked) */}
-          <div className="flex flex-col gap-3 mb-8 w-full">
-            <a
-              href="#enquire"
-              className="w-full font-sans font-semibold text-sm py-3.5 bg-[#B69A62] active:bg-[#c6ab73] text-[#14243A] rounded-[2px] flex items-center justify-center gap-2 transition-all shadow-sm"
-            >
-              <span>Enquire Now</span>
-              <span className="text-base leading-none">→</span>
-            </a>
-
-            <a
-              href="#practice-areas"
-              className="w-full font-sans font-medium text-sm py-3.5 border border-[#B69A62] bg-[#F7F3EB] active:bg-white text-[#14243A] rounded-[2px] flex items-center justify-center transition-all"
-            >
-              View Practice Areas
-            </a>
-          </div>
-
-          {/* 3 Pillars List (Stacked for Mobile) */}
-          <div className="flex flex-col gap-4 pt-6 border-t border-[#B69A62]/20">
-            {/* Feature 1 */}
-            <div className="flex items-center gap-3.5">
-              <div className="w-9 h-9 rounded-full bg-[#B69A62]/10 flex items-center justify-center shrink-0">
-                <svg
-                  className="w-4.5 h-4.5 text-[#B69A62]"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z" />
-                  <path d="M2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z" />
-                  <path d="M7 21h10" />
-                  <path d="M12 3v18" />
-                  <path d="M3 7h18" />
-                </svg>
-              </div>
-              <span className="font-sans text-xs sm:text-sm font-medium text-[#14243A] leading-snug">
-                All major courts in Thiruvananthapuram district
-              </span>
-            </div>
-
-            {/* Feature 2 */}
-            <div className="flex items-center gap-3.5">
-              <div className="w-9 h-9 rounded-full bg-[#B69A62]/10 flex items-center justify-center shrink-0">
-                <svg
-                  className="w-4.5 h-4.5 text-[#B69A62]"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                  <polyline points="14 2 14 8 20 8" />
-                  <line x1="16" y1="13" x2="8" y2="13" />
-                  <line x1="16" y1="17" x2="8" y2="17" />
-                  <line x1="10" y1="9" x2="8" y2="9" />
-                </svg>
-              </div>
-              <span className="font-sans text-xs sm:text-sm font-medium text-[#14243A] leading-snug">
-                Legal consultation and representation
-              </span>
-            </div>
-
-            {/* Feature 3 */}
-            <div className="flex items-center gap-3.5">
-              <div className="w-9 h-9 rounded-full bg-[#B69A62]/10 flex items-center justify-center shrink-0">
-                <svg
-                  className="w-4.5 h-4.5 text-[#B69A62]"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                </svg>
-              </div>
-              <span className="font-sans text-xs sm:text-sm font-medium text-[#14243A] leading-snug">
-                Individuals, families and businesses
-              </span>
-            </div>
-          </div>
+          {/* Right Vertical Service Rail (Desktop Only) */}
+          <aside
+            className="hidden lg:flex flex-col items-center justify-center shrink-0 self-center lg:mt-20 xl:mt-24 lg:mr-2 xl:mr-4 select-none"
+            aria-label="Core Legal Pillars"
+          >
+            <span className="w-[1px] h-14 xl:h-16 bg-[#B8935B]/75 mb-4" />
+            <ul className="flex flex-col items-center gap-3.5 xl:gap-4 text-center">
+              {SERVICE_PILLARS.map((pillar, idx) => (
+                <React.Fragment key={pillar}>
+                  <li className="font-sans text-[10px] xl:text-[10.5px] tracking-[0.22em] uppercase text-[#E8E2D6] font-normal whitespace-nowrap">
+                    {pillar}
+                  </li>
+                  {idx < SERVICE_PILLARS.length - 1 && (
+                    <li
+                      className="w-5 h-[1px] bg-[#B8935B]/75"
+                      aria-hidden="true"
+                    />
+                  )}
+                </React.Fragment>
+              ))}
+            </ul>
+            <span className="w-[1px] h-14 xl:h-16 bg-[#B8935B]/75 mt-4" />
+          </aside>
         </div>
       </div>
     </section>

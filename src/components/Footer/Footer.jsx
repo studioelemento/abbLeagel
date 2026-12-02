@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import './Footer.css';
 
-const Footer = () => {
+const Footer = ({ onNavigate }) => {
   // Mobile accordion state (Quick Links open by default as shown in the reference image)
   const [openAccordion, setOpenAccordion] = useState({
     quickLinks: true,
@@ -14,6 +14,26 @@ const Footer = () => {
       ...prev,
       [key]: !prev[key],
     }));
+  };
+
+  const handleLinkClick = (href, e) => {
+    if (!onNavigate) return;
+    if (href === '#about') {
+      e.preventDefault();
+      onNavigate('about');
+    } else if (href === '#contact' || href === '#contactus') {
+      e.preventDefault();
+      onNavigate('contact');
+    } else if (href === '#home') {
+      e.preventDefault();
+      onNavigate('home');
+    } else if (href.startsWith('#')) {
+      onNavigate('home');
+      setTimeout(() => {
+        const el = document.querySelector(href);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+    }
   };
 
   const quickLinks = [
@@ -125,7 +145,12 @@ const Footer = () => {
         <div className="footer-main-grid">
           {/* Column 1: Brand Info */}
           <div className="footer-brand-col">
-            <a href="#" className="footer-logo-wrap" aria-label="ABV Legal Associates Home">
+            <a
+              href="#home"
+              className="footer-logo-wrap"
+              aria-label="ABV Legal Associates Home"
+              onClick={(e) => handleLinkClick('#home', e)}
+            >
               <div className="footer-logo-box">
                 <span className="footer-logo-letters">ABV</span>
               </div>
@@ -147,7 +172,12 @@ const Footer = () => {
             <ul className="footer-links-list">
               {quickLinks.map((item, idx) => (
                 <li key={idx} className="footer-link-item">
-                  <a href={item.href}>{item.title}</a>
+                  <a
+                    href={item.href}
+                    onClick={(e) => handleLinkClick(item.href, e)}
+                  >
+                    {item.title}
+                  </a>
                 </li>
               ))}
             </ul>
@@ -251,7 +281,12 @@ const Footer = () => {
         <div className="footer-mobile-view">
           {/* Mobile Brand Header */}
           <div className="mobile-brand-section">
-            <a href="#" className="footer-logo-wrap" aria-label="ABV Legal Associates Home">
+            <a
+              href="#home"
+              className="footer-logo-wrap"
+              aria-label="ABV Legal Associates Home"
+              onClick={(e) => handleLinkClick('#home', e)}
+            >
               <div className="footer-logo-box">
                 <span className="footer-logo-letters">ABV</span>
               </div>
@@ -293,7 +328,12 @@ const Footer = () => {
                 <ul className="footer-links-list">
                   {quickLinks.map((item, idx) => (
                     <li key={idx} className="footer-link-item">
-                      <a href={item.href}>{item.title}</a>
+                      <a
+                        href={item.href}
+                        onClick={(e) => handleLinkClick(item.href, e)}
+                      >
+                        {item.title}
+                      </a>
                     </li>
                   ))}
                 </ul>

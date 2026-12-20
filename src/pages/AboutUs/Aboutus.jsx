@@ -1,4 +1,3 @@
-import React from 'react';
 import advocateImg from '../../assets/advocate-abhilash.jpg';
 
 /**

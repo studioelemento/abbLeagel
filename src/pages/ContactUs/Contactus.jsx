@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import contactScalesImg from '../../assets/contact-scales.jpg';
 import vanchiyoorMapImg from '../../assets/vanchiyoor-map.jpg';
 

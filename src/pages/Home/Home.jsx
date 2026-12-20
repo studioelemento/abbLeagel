@@ -6,7 +6,7 @@ import GetinTouch from './components/GetinTouch';
 
 const Home = ({ onNavigate }) => {
   return (
-    <div className="w-full bg-[#F7F3EB] text-[#14243A] pt-[80px]" id="home">
+    <div className="w-full bg-[#F7F3EB] text-[#14243A] pt-[82px]" id="home">
       {/* Hero Section */}
       <Hero onNavigate={onNavigate} />
 

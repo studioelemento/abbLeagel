@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import './Header.css';
 
 const Header = ({ activePage = 'home', onNavigate }) => {
@@ -145,7 +145,7 @@ const Header = ({ activePage = 'home', onNavigate }) => {
               <button
                 type="button"
                 className={`nav-link ${activePage === 'practice' || dropdownOpen ? 'active' : ''}`}
-                onClick={() => setDropdownOpen(!dropdownOpen)}
+                onClick={() => onNavigate ? onNavigate('practice') : setDropdownOpen(!dropdownOpen)}
                 aria-expanded={dropdownOpen}
                 aria-haspopup="true"
               >
@@ -307,7 +307,7 @@ const Header = ({ activePage = 'home', onNavigate }) => {
               onClick={() => setMobilePracticeOpen(!mobilePracticeOpen)}
               aria-expanded={mobilePracticeOpen}
             >
-              <span>Practice Areas</span>
+              <span onClick={() => { onNavigate?.('practice'); closeMobileMenu(); }}>Practice Areas</span>
               <svg
                 className={`chevron-icon ${mobilePracticeOpen ? 'rotate' : ''}`}
                 viewBox="0 0 24 24"

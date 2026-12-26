@@ -123,7 +123,7 @@ const Aboutus = ({ onNavigate }) => {
         <section
             id="about"
             className="w-full bg-[#FBF8F3] pt-[104px] sm:pt-[116px] pb-16 sm:pb-20 lg:pb-24 px-4 sm:px-6 lg:px-8 text-[#14243A] min-h-[calc(100vh-80px)]"
-            aria-label="About Advocate Abhilash Vijay"
+            aria-label="About Advocate Abhilash Vijay R"
         >
             <div className="max-w-[1240px] mx-auto">
                 {/* Main Card Container */}
@@ -152,7 +152,7 @@ const Aboutus = ({ onNavigate }) => {
                             <h2 className="font-serif text-[38px] sm:text-5xl lg:text-[52px] xl:text-[56px] font-medium sm:font-semibold text-[#14243A] leading-[1.08] tracking-[-0.015em] mb-3 sm:mb-4">
                                 Advocate
                                 <br />
-                                Abhilash Vijay
+                                Abhilash Vijay R
                             </h2>
 
                             {/* Founder / Subtitle */}
@@ -162,7 +162,7 @@ const Aboutus = ({ onNavigate }) => {
 
                             {/* Paragraph */}
                             <p className="font-sans text-[13.5px] sm:text-[14.5px] text-[#4A5568] leading-[1.75] max-w-[480px] mb-6 sm:mb-8">
-                                Advocate Abhilash Vijay has been practising since 2019 at the District Court,
+                                Advocate Abhilash Vijay R has been practising since 2019 at the District Court,
                                 Vanchiyoor, Thiruvananthapuram. The practice focuses on civil, criminal,
                                 family, labour and industrial disputes, and related legal matters, with a
                                 commitment to clear advice and effective representation.
@@ -172,7 +172,7 @@ const Aboutus = ({ onNavigate }) => {
                             <div className="block lg:hidden w-full mb-6 rounded-xl overflow-hidden shadow-sm">
                                 <img
                                     src={advocateImg}
-                                    alt="Advocate Abhilash Vijay"
+                                    alt="Advocate Abhilash Vijay R"
                                     className="w-full h-auto object-cover max-h-[360px]"
                                 />
                             </div>
@@ -204,7 +204,7 @@ const Aboutus = ({ onNavigate }) => {
                             <div className="rounded-xl lg:rounded-2xl overflow-hidden shadow-[0_10px_30px_-5px_rgba(20,36,58,0.08)] border border-[#EAE2D5]/70">
                                 <img
                                     src={advocateImg}
-                                    alt="Advocate Abhilash Vijay"
+                                    alt="Advocate Abhilash Vijay R"
                                     className="w-full h-auto object-cover max-h-[410px] w-full"
                                 />
                             </div>

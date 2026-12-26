@@ -198,7 +198,7 @@ const Contactus = () => {
                     Thank You for Reaching Out
                   </h3>
                   <p className="font-sans text-sm text-[#4A5568] leading-relaxed max-w-md mx-auto mb-6">
-                    Your enquiry has been received. Advocate Abhilash Vijay and team will review
+                    Your enquiry has been received. Advocate Abhilash Vijay R and team will review
                     your matter and contact you shortly.
                   </p>
                   <button

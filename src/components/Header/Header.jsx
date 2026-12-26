@@ -109,7 +109,7 @@ const Header = ({ activePage = 'home', onNavigate }) => {
             </div>
             <div className="brand-text">
               <span className="brand-name">ABV LEGAL ASSOCIATES</span>
-              <span className="brand-subtitle">ADVOCATE ABHILASH VIJAY</span>
+              <span className="brand-subtitle">ADVOCATE ABHILASH VIJAY R</span>
             </div>
           </a>
 
@@ -254,7 +254,7 @@ const Header = ({ activePage = 'home', onNavigate }) => {
               <span className="brand-name" style={{ color: 'var(--color-white)' }}>
                 ABV LEGAL ASSOCIATES
               </span>
-              <span className="brand-subtitle">ADVOCATE ABHILASH VIJAY</span>
+              <span className="brand-subtitle">ADVOCATE ABHILASH VIJAY R</span>
             </div>
           </a>
 

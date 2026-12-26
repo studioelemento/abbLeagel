@@ -156,7 +156,7 @@ const Footer = ({ onNavigate }) => {
               </div>
               <div className="footer-brand-titles">
                 <span className="footer-brand-name">ABV LEGAL ASSOCIATES</span>
-                <span className="footer-brand-subtitle">ADVOCATE ABHILASH VIJAY</span>
+                <span className="footer-brand-subtitle">ADVOCATE ABHILASH VIJAY R</span>
               </div>
             </a>
             <p className="footer-brand-desc">
@@ -292,7 +292,7 @@ const Footer = ({ onNavigate }) => {
               </div>
               <div className="footer-brand-titles">
                 <span className="footer-brand-name">ABV LEGAL ASSOCIATES</span>
-                <span className="footer-brand-subtitle">ADVOCATE ABHILASH VIJAY</span>
+                <span className="footer-brand-subtitle">ADVOCATE ABHILASH VIJAY R</span>
               </div>
             </a>
             <p className="mobile-brand-desc">

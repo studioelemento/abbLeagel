@@ -126,7 +126,7 @@ const AboutthePractice = ({ onNavigate }) => {
             {/* Supporting Paragraph */}
             <p className="font-sans text-[14px] sm:text-[14.5px] lg:text-[15px] text-[#434D5B] leading-[1.68] max-w-[455px] mb-6 sm:mb-7">
               ABV Legal Associates is an independent legal practice led by
-              Advocate Abhilash Vijay, based at the District Court, Vanchiyoor,
+              Advocate Abhilash Vijay R, based at the District Court, Vanchiyoor,
               Thiruvananthapuram. The practice handles civil, criminal, family,
               labour and industrial disputes, and related legal matters with a
               commitment to clear advice, careful preparation and effective

@@ -56,7 +56,7 @@ export function HomePage() {
         </div>
         <div className="hero-location"><span className="location-dot" /> District Court, Vanchiyoor <span className="hero-location-divider" /> Thiruvananthapuram</div>
       </section>
-      <div className="fact-band"><div className="container fact-grid"><div><strong>Since 2019</strong><span>In legal practice</span></div><div><strong>Six practice areas</strong><span>Advice, representation & legal drafting</span></div><div><strong>Thiruvananthapuram</strong><span>Practice across major district courts</span></div></div></div>
+      <div className="fact-band"><div className="container fact-grid"><div><strong>Since 2019</strong><span>In legal practice</span></div><div><strong>Six practice areas</strong><span>Advice, representation & legal drafting</span></div><div><strong>Thiruvananthapuram</strong><span>Thiruvananthapuram district courts & the High Court of Kerala</span></div></div></div>
       <section className="section home-services container">
         <div className="section-top"><div><p className="eyebrow">Practice areas</p><h2>Focused on your legal needs.</h2></div><p>Support for individuals, families, businesses and employers, with a focus on effective solutions within the framework of law.</p></div>
         <div className="service-grid">
@@ -66,8 +66,8 @@ export function HomePage() {
       </section>
       <section className="profile-feature">
         <div className="container profile-layout">
-          <div className="profile-photo"><img src={portrait} alt="Advocate Abhilash Vijay" loading="lazy" /></div>
-          <div className="profile-copy"><p className="eyebrow">Meet the advocate</p><h2>Abhilash Vijay</h2><p className="profile-role">Founder, ABV Legal Associates</p><p className="body-copy">An independent legal practice at the District Court, Vanchiyoor, with a commitment to clear advice, careful preparation and effective representation.</p><PageLink to="about" className="button button-outline">About the advocate <span>↗</span></PageLink></div>
+          <div className="profile-photo"><img src={portrait} alt="Advocate Abhilash Vijay R" loading="lazy" /></div>
+          <div className="profile-copy"><p className="eyebrow">Meet the advocate</p><h2>Abhilash Vijay R</h2><p className="profile-role">Founder, ABV Legal Associates</p><p className="body-copy">An independent legal practice based at the District Court, Vanchiyoor, providing representation in Thiruvananthapuram district courts and the High Court of Kerala with a commitment to clear advice and careful preparation.</p><PageLink to="about" className="button button-outline">About the advocate <span>↗</span></PageLink></div>
         </div>
       </section>
       <Approach />
@@ -107,11 +107,11 @@ export function AboutPage() {
   return (
     <>
       <section className="about-hero container">
-        <div><p className="eyebrow">Founder & advocate</p><h1>Abhilash<br />Vijay.</h1><p className="about-lead">A thoughtful approach to legal practice.</p><p className="body-copy">Advocate Abhilash Vijay has been practising since 2019 at the District Court, Vanchiyoor, Thiruvananthapuram. The practice focuses on civil, criminal, family, labour and industrial disputes and related legal matters, with a commitment to clear advice and effective representation.</p><PageLink to="contact" className="button button-navy">Contact the advocate <span>↗</span></PageLink></div>
-        <figure><img src={portrait} alt="Advocate Abhilash Vijay" /><figcaption>Advocate Abhilash Vijay · ABV Legal Associates</figcaption></figure>
+        <div><p className="eyebrow">Founder & advocate</p><h1>Abhilash<br />Vijay R</h1><p className="about-lead">A thoughtful approach to legal practice.</p><p className="body-copy">Advocate Abhilash Vijay R has been practising since 2019, based at the District Court, Vanchiyoor, Thiruvananthapuram. The practice also provides representation before the High Court of Kerala and focuses on civil, criminal, family, labour and industrial disputes and related legal matters, with a commitment to clear advice and effective representation.</p><PageLink to="contact" className="button button-navy">Contact the advocate <span>↗</span></PageLink></div>
+        <figure><img src={portrait} alt="Advocate Abhilash Vijay R" /><figcaption>Advocate Abhilash Vijay R · ABV Legal Associates</figcaption></figure>
       </section>
       <section className="section about-values"><div className="container"><p className="eyebrow">The practice</p><h2>Built on careful preparation.</h2><div className="values-grid">{[['Practising since 2019','Based at the District Court, Vanchiyoor, Thiruvananthapuram.'],['Wide range of matters','Civil, criminal, family, labour and industrial disputes.'],['Legal drafting & research','Preparation of legal documents and in-depth legal research.'],['Client-focused approach','Clear communication and practical guidance.']].map(([title, description]) => <article key={title}><h3>{title}</h3><p>{description}</p></article>)}</div></div></section>
-      <section className="section container location-feature"><img src={court} alt="District Court, Vanchiyoor" loading="lazy" /><div><p className="eyebrow">Based in Thiruvananthapuram</p><h2>Rooted in the local legal community.</h2><p className="body-copy">ABV Legal Associates provides legal consultation and representation at major courts in Thiruvananthapuram district and across Kerala.</p><a className="text-link dark-link" href={mapsUrl} target="_blank" rel="noreferrer">Office directions <span>↗</span></a></div></section>
+      <section className="section container location-feature"><img src={court} alt="District Court, Vanchiyoor" loading="lazy" /><div><p className="eyebrow">Based in Thiruvananthapuram</p><h2>Rooted in the local legal community.</h2><p className="body-copy">ABV Legal Associates provides legal consultation and representation in the courts of Thiruvananthapuram district and before the High Court of Kerala.</p><a className="text-link dark-link" href={mapsUrl} target="_blank" rel="noreferrer">Office directions <span>↗</span></a></div></section>
       <CTA />
     </>
   );

@@ -35,7 +35,7 @@ function SiteHeader({ active }) {
 function Footer() {
   return <footer className="footer"><div className="container">
     <div className="footer-grid">
-      <div><Brand/><p>Independent legal practice providing clear advice and representation for individuals, families and businesses.</p></div>
+      <div><Brand/><p> Independent legal practice providing clear advice and representation for individuals, families and businesses.</p></div>
       <div><h2>Explore</h2>{navigation.map(([page,title]) => <PageLink key={page} to={page}>{title}</PageLink>)}</div>
       <div><h2>Practice areas</h2>{services.map(service => <PageLink key={service.id} to={'practice/' + service.id}>{service.title}</PageLink>)}</div>
       <div><h2>Contact</h2><a href={mapsUrl} target="_blank" rel="noreferrer">District Court, Vanchiyoor<br/>Thiruvananthapuram, Kerala</a><a href="tel:+918891698152">+91 8891698152</a><a href="mailto:info@abvlegalassociates.in">info@abvlegalassociates.in</a><a href="mailto:abvlegalassociates@gmail.com">abvlegalassociates@gmail.com</a><p>Monday – Saturday<br/>By prior appointment</p><a href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn ↗</a></div>

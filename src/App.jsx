@@ -20,7 +20,7 @@ function Brand() {
 function SiteHeader({ active }) {
   const [open, setOpen] = useState(false);
   return <header className="header">
-    <div className="header-top"><div className="container top-inner"><span>District Court, Vanchiyoor · Thiruvananthapuram</span><a href="tel:+919876543210">+91 98765 43210</a></div></div>
+   
     <div className="container header-inner">
       <Brand />
       <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="primary-navigation" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'} <span>{open ? '×' : '☰'}</span></button>

@@ -104,9 +104,7 @@ const Header = ({ activePage = 'home', onNavigate }) => {
             aria-label="ABV Legal Associates Home"
             onClick={handleLogoClick}
           >
-            <div className="logo-box">
-              <span className="logo-box-letters">ABV</span>
-            </div>
+            <img src="/logo-mark.png" alt="ABV Associates" className="brand-logo-img" />
             <div className="brand-text">
               <span className="brand-name">ABV LEGAL ASSOCIATES</span>
               <span className="brand-subtitle">ADVOCATE ABHILASH VIJAY R</span>
@@ -247,9 +245,7 @@ const Header = ({ activePage = 'home', onNavigate }) => {
               closeMobileMenu();
             }}
           >
-            <div className="logo-box">
-              <span className="logo-box-letters">ABV</span>
-            </div>
+            <img src="/logo-mark.png" alt="ABV Associates" className="brand-logo-img" />
             <div className="brand-text">
               <span className="brand-name" style={{ color: 'var(--color-white)' }}>
                 ABV LEGAL ASSOCIATES

@@ -151,9 +151,7 @@ const Footer = ({ onNavigate }) => {
               aria-label="ABV Legal Associates Home"
               onClick={(e) => handleLinkClick('#home', e)}
             >
-              <div className="footer-logo-box">
-                <span className="footer-logo-letters">ABV</span>
-              </div>
+              <img src="/logo-mark.png" alt="ABV Associates" className="footer-logo-img" />
               <div className="footer-brand-titles">
                 <span className="footer-brand-name">ABV LEGAL ASSOCIATES</span>
                 <span className="footer-brand-subtitle">ADVOCATE ABHILASH VIJAY R</span>
@@ -287,9 +285,7 @@ const Footer = ({ onNavigate }) => {
               aria-label="ABV Legal Associates Home"
               onClick={(e) => handleLinkClick('#home', e)}
             >
-              <div className="footer-logo-box">
-                <span className="footer-logo-letters">ABV</span>
-              </div>
+              <img src="/logo-mark.png" alt="ABV Associates" className="footer-logo-img" />
               <div className="footer-brand-titles">
                 <span className="footer-brand-name">ABV LEGAL ASSOCIATES</span>
                 <span className="footer-brand-subtitle">ADVOCATE ABHILASH VIJAY R</span>

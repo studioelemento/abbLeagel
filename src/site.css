@@ -49,7 +49,8 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .header-top { background: var(--navy); color: #eee5d5; font-size: .69rem; letter-spacing: .035em; }
 .top-inner { min-height: 34px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .header-inner { min-height: 86px; display: flex; align-items: center; justify-content: space-between; gap: 35px; }
-.brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.brand { display: inline-flex; align-items: center; gap: 14px; flex-shrink: 0; }
+.brand-logo { width: auto; height: 46px; object-fit: contain; flex-shrink: 0; }
 .brand-mark { font-family: var(--serif); font-weight: 700; font-size: 1.2rem; letter-spacing: .02em; line-height: 1; white-space: nowrap; border: 1px solid var(--gold); display: grid; place-items: center; width: 53px; height: 53px; color: var(--gold-dark); }
 .brand strong { display: block; font-family: var(--serif); font-size: 1.37rem; line-height: 1.1; font-weight: 700; }
 .brand small { display: block; margin-top: 5px; font-size: .58rem; font-weight: 600; text-transform: uppercase; letter-spacing: .11em; }
@@ -157,6 +158,7 @@ form .button { align-self: flex-start; }
 .footer { background: var(--ink); color: #d1d7df; padding: 58px 0 24px; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr .75fr 1.1fr 1.25fr; gap: 35px; padding-bottom: 40px; }
 .footer .brand { color: var(--ivory); }
+.footer .brand-logo { filter: brightness(0) invert(1); opacity: .94; }
 .footer .brand-mark { color: var(--gold); }
 .footer .brand strong { font-size: 1.16rem; }
 .footer h2 { font-size: 1.36rem; color: var(--ivory); margin-bottom: 15px; }
@@ -170,6 +172,7 @@ form .button { align-self: flex-start; }
   .header-inner { gap: 20px; }
   .nav { gap: 15px; font-size: .74rem; }
   .brand strong { font-size: 1.16rem; }
+  .brand-logo { height: 40px; }
   .brand-mark { width: 45px; height: 45px; font-size: 1.05rem; }
   .hero-location { right: 32px; }
   .practice-layout { gap: 35px; grid-template-columns: 230px 1fr; }
@@ -216,6 +219,7 @@ form .button { align-self: flex-start; }
   .office-panel { padding: 25px; }
 }
 @media (max-width: 440px) {
+  .brand-logo { height: 34px; }
   .brand-mark { width: 40px; height: 40px; font-size: .95rem; }
   .brand strong { font-size: 1.08rem; }
   .brand small { font-size: .48rem; }

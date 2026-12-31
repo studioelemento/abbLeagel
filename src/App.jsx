@@ -14,7 +14,12 @@ function readRoute() {
 }
 
 function Brand() {
-  return <PageLink to="home" className="brand"><span className="brand-mark">ABV</span><span><strong>ABV Legal Associates</strong><small>Advocate Abhilash Vijay R</small></span></PageLink>;
+  return (
+    <PageLink to="home" className="brand">
+      <img src="/logo-mark.png" alt="ABV Associates" className="brand-logo" />
+      <span><strong>ABV Legal Associates</strong><small>Advocate Abhilash Vijay R</small></span>
+    </PageLink>
+  );
 }
 
 function SiteHeader({ active }) {

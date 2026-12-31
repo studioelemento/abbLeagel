@@ -2,6 +2,8 @@
 .site-header.theme-light{background:rgba(250,248,244,.97);color:var(--color-deep-navy);box-shadow:0 8px 28px rgba(20,36,58,.08);backdrop-filter:blur(14px)}
 .header-container{width:min(100% - 64px,1360px);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:32px}
 .brand-link{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand-logo-img{height:42px;width:auto;object-fit:contain;flex-shrink:0;transition:filter .25s}
+.site-header.theme-dark .brand-logo-img,.mobile-drawer .brand-logo-img{filter:brightness(0) invert(1)}
 .logo-box{width:46px;height:46px;border:1px solid var(--color-antique-gold);display:grid;place-items:center}
 .logo-box-letters{font-family:var(--font-serif);font-size:23px;font-weight:600;letter-spacing:.5px;color:var(--color-antique-gold)}
 .brand-text{display:flex;flex-direction:column;gap:4px}.brand-name{font:600 15px/1.1 var(--font-serif);letter-spacing:1.1px;color:inherit}.brand-subtitle{font-size:9px;letter-spacing:1.65px;color:var(--color-antique-gold)}
